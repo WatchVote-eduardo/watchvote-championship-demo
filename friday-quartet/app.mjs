@@ -1,7 +1,8 @@
 import { STORAGE_KEY, watches, reasons, experiences, loadVotes, resultFor } from './model.mjs';
 
 let votes = {};
-try { votes = loadVotes(localStorage.getItem(STORAGE_KEY)); } catch { /* Private browsing can restrict storage. Voting still works. */ }
+let storageFailed = false;
+try { votes = loadVotes(localStorage.getItem(STORAGE_KEY)); } catch { storageFailed = true; }
 const drafts = new Map();
 const gallery = document.querySelector('#gallery');
 const check = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.2 3.2L15 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -54,7 +55,9 @@ function card(watch, index) {
   article.querySelector('form').addEventListener('submit', event => {
     event.preventDefault();
     // A second tab may have submitted or reset votes since this form opened.
-    try { syncVotes(loadVotes(localStorage.getItem(STORAGE_KEY))); } catch { /* Use in-memory votes when storage is unavailable. */ }
+    if (!storageFailed) {
+      try { syncVotes(loadVotes(localStorage.getItem(STORAGE_KEY))); } catch { storageFailed = true; }
+    }
     if (votes[watch.id]) return;
     const form = event.currentTarget;
     const selectedReasons = [...form.querySelectorAll('input[type="checkbox"]:checked')].map(input => input.value);
@@ -90,7 +93,10 @@ function updateProgress() {
   document.querySelector('.progress-dots').innerHTML = watches.map(watch => `<i class="${votes[watch.id] ? 'filled' : ''}"></i>`).join('');
   document.querySelector('.progress').classList.toggle('is-complete', count === 4);
 }
-function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(votes)); } catch { /* Retain this visit's votes in memory. */ } }
+function save() {
+  if (storageFailed) return;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(votes)); } catch { storageFailed = true; }
+}
 function render() { gallery.replaceChildren(...watches.map(card)); updateProgress(); }
 function syncVotes(next) {
   const previous = votes;
@@ -103,7 +109,7 @@ function syncVotes(next) {
   updateProgress();
 }
 window.addEventListener('storage', event => {
-  if (event.key === STORAGE_KEY || event.key === null) syncVotes(loadVotes(event.newValue));
+  if (!storageFailed && (event.key === STORAGE_KEY || event.key === null)) syncVotes(loadVotes(event.newValue));
 });
 document.querySelector('#reset').addEventListener('click', () => {
   votes = {};
