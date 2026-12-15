@@ -114,7 +114,8 @@ window.addEventListener('storage', event => {
 document.querySelector('#reset').addEventListener('click', () => {
   votes = {};
   drafts.clear();
-  save();
+  // Removing the key works even when a larger ballot exhausted the quota.
+  try { localStorage.removeItem(STORAGE_KEY); storageFailed = false; } catch { storageFailed = true; }
   render();
   document.querySelector('#announcement').textContent = 'Demo votes reset. All four watches are ready for your vote.';
 });
