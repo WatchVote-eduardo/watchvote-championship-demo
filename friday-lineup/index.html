@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F3EF">
+  <meta name="description" content="Four exceptional watches. Four honest opinions. Discover your Friday Lineup with WatchVote.">
+  <title>The Friday Lineup — WatchVote</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@400;450;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to voting</a>
+  <header class="masthead">
+    <a class="wordmark" href="./" aria-label="WatchVote Friday Lineup">WATCH<span>VOTE</span><i aria-hidden="true">•</i></a>
+    <span class="tagline">Elevating horology. Strengthening the collector’s voice.</span>
+    <span class="edition"><span class="live-dot"></span> THE FRIDAY LINEUP</span>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="intro">
+      <p class="eyebrow">FOUR WATCHES. YOUR COLLECTOR’S INSTINCT.</p>
+      <h1>THIS FRIDAY’S 4 WATCHES</h1>
+      <p class="intro-copy">A little discovery. An honest opinion. Your next Friday ritual.</p>
+    </section>
+    <div id="app"><p class="loading">Preparing your Friday lineup…</p></div>
+    <noscript>Please enable JavaScript to try the interactive voting demo.</noscript>
+  </main>
+  <footer>
+    <div><strong>WatchVote</strong><span>Every collection starts with an opinion.</span></div>
+    <p>Interactive demo · Sample starting results + live demo votes.<br>Nothing here changes watchvote.com.</p>
+    <div class="footer-links"><button id="reset" class="text-link">Reset demo votes</button><a href="https://app.devin.ai/sessions/221c9522708640ab9efae2ff2638b823" target="_blank" rel="noreferrer">Share feedback ↗</a></div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
