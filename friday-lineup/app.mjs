@@ -93,8 +93,12 @@ app.addEventListener('click',event=>{
   if(button.hasAttribute('data-summary')) return navigate(active,true);
   if(button.hasAttribute('data-back')) return navigate(Math.max(0,active-1));
   const w=watches[active];
-  if(button.hasAttribute('data-edit')) { drafts[w.id]=structuredClone(state.votes[w.id]); editing=true; render(); return; }
-  if(button.hasAttribute('data-cancel')) { editing=false; render(); return; }
+  if(button.hasAttribute('data-edit')) {
+    drafts[w.id]=structuredClone(state.votes[w.id]); editing=true; render();
+    app.querySelector(`[data-choice="${drafts[w.id].choice}"]`)?.focus({preventScroll:true});
+    return;
+  }
+  if(button.hasAttribute('data-cancel')) { editing=false; render(); app.querySelector('[data-edit]')?.focus({preventScroll:true}); return; }
   const draft=drafts[w.id];
   if(button.hasAttribute('data-choice')) {
     draft.choice=button.dataset.choice;
@@ -120,8 +124,8 @@ app.addEventListener('submit',async event=>{
   try {
     state=await api('POST',{id:w.id,...draft}); connected=true;editing=false;
     if(complete()===4) {busy=false;navigate(active,true);toast('All four votes are in. Your Friday lineup is complete.');}
-    else {render();toast('Your vote is in. See how the community voted.');}
-  } catch(error) {render();document.querySelector('#form-error').textContent=error.message;}
+    else {render();app.querySelector('.continue')?.focus({preventScroll:true});toast('Your vote is in. See how the community voted.');}
+  } catch(error) {render();document.querySelector('#form-error').textContent=error.message;app.querySelector('.submit')?.focus({preventScroll:true});}
   finally {busy=false; const submit=app.querySelector('.submit');if(submit){submit.disabled=false;submit.innerHTML='Submit vote <span aria-hidden="true">→</span>';}}
 });
 document.querySelector('#reset').addEventListener('click',async()=>{
