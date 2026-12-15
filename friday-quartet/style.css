@@ -5,3 +5,35 @@
 @media(max-width:760px){.wrap{padding-left:22px;padding-right:22px}.masthead{height:77px;gap:10px}.wordmark{font-size:27px}.wordmark i{font-size:24px;margin-left:5px}.masthead-note{display:none}.how-link{font-size:10px}.how-link span{margin-left:7px}.intro{padding:33px 0 25px;display:block}.eyebrow{font-size:8px;letter-spacing:1.8px;margin-bottom:15px}h1{font-size:57px;letter-spacing:-1.8px;white-space:nowrap}.intro-copy{padding:20px 0 0;font-size:12px;line-height:1.7}.intro-copy p:first-child{font-size:14px;margin-bottom:3px}.gallery-heading{padding:16px 0;align-items:flex-start}.gallery-heading h2{font-size:8px;letter-spacing:1.1px;line-height:1.5}.heading-dot{display:none}.publish{display:block;font-size:10px;letter-spacing:0;margin-top:2px}.progress{gap:6px;font-size:10px;padding-top:1px}.progress-dots{gap:3px}.progress-dots i{width:4px;height:4px}.gallery{grid-template-columns:1fr;gap:21px}.card-main{grid-template-columns:1fr;min-height:0}.watch-photo{height:265px}.watch-photo img{height:248px;width:90%;padding:9px}.watch-number{font-size:23px;top:15px;left:20px}.watch-number span{font-size:9px}.photo-caption{font-size:8px;bottom:12px}.card-copy{padding:23px 22px 0}.brand{font-size:9px;margin-bottom:10px}h3{font-size:32px;line-height:1.01;letter-spacing:-.4px}.edition{font-size:23px;margin-top:3px}.watch-description{font-size:11px;margin-top:3px;margin-bottom:23px}.vote-question{font-size:12px;margin-bottom:13px}.vote-button{font-size:13px;height:46px;gap:7px}.vote-button svg{width:19px;height:19px}.specs{font-size:11px;margin-top:19px}.specs summary{padding:16px 0;min-height:49px}.spec-content h4{font-size:14px}.spec-content dt{font-size:11px}.spec-content dd{font-size:12px}.ballot{padding:23px 20px}.ballot-heading{gap:6px}.ballot-heading h4{font-size:27px}.ballot-heading .eyebrow{font-size:7px}.ballot-step{display:none}legend{font-size:12px}.chip span{font-size:11px;padding:9px 11px}.experience{margin-top:23px}.experience-options{flex-direction:column}.experience-option span{height:43px;font-size:12px;justify-content:flex-start;padding-left:15px}.experience-option span:before{content:'';width:12px;height:12px;border:1px solid #bbad9f;border-radius:50%;margin-right:10px;box-sizing:border-box}.experience-option input:checked+span:before{border:4px solid var(--brown);background:var(--cream)}.submit-row{flex-direction:column-reverse;align-items:stretch;gap:14px}.submit-button{height:47px;justify-content:space-between;font-size:13px;padding:0 18px}.submit-row>span{text-align:center;font-size:17px}.form-error{font-size:12px}.results-heading{margin-bottom:18px}.results-heading h4{font-size:10px}.voted-badge{font-size:9px}.voted-badge svg{width:15px;height:15px}.result-label{font-size:12px;margin-bottom:7px}.result-label strong,.result-label span{font-size:10px}.result-row+.result-row{margin-top:16px}.gallery-foot{font-size:9px;padding-top:17px;flex-wrap:wrap;gap:10px}.foot-divider{margin:0 4px}.text-button{font-size:10px}.ritual{display:block;margin-top:28px;padding-top:32px;padding-bottom:30px}.ritual h2{font-size:35px}.ritual-steps{margin-top:26px}.ritual-steps p{font-size:11px;line-height:1.8;margin-bottom:13px}.ritual-steps p>span{margin-right:8px}.footer{flex-direction:column;gap:15px;padding-top:23px;padding-bottom:26px}.demo-note{text-align:left;font-size:9px}}
 @media(max-width:350px){.wrap{padding-left:16px;padding-right:16px}h1{font-size:49px}.card-copy{padding-left:18px;padding-right:18px}.progress-dots{display:none}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Ballot and results polish: keep the next action close to the watch. */
+.vote-button{background:var(--navy);border-color:var(--navy)}
+.chip span{min-height:44px;display:flex;align-items:center}
+.experience-option span{min-height:44px}
+.results-heading{flex-wrap:wrap;row-gap:8px}
+.results-heading h4,.voted-badge{flex-shrink:0}
+.has-voted .ballot-expander{display:none}
+.watch-card{scroll-margin-top:20px}
+.next-watch{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;width:100%;margin-top:14px;padding:8px 0;background:none;color:var(--brown);font-size:11px;border-top:1px solid var(--line);text-align:left}
+.next-watch[hidden]{display:none}
+#reset{min-height:44px}
+@media(max-width:760px){
+  .masthead{height:64px}
+  .intro{padding:18px 0 16px}
+  .intro .eyebrow{margin-bottom:8px}
+  h1{font-size:53px}
+  .intro-copy{padding-top:12px;line-height:1.5}
+  .gallery-heading{padding:12px 0}
+  .watch-photo{height:220px;padding:16px 0 32px}
+  .watch-photo img{height:172px;width:88%;padding:4px}
+  .card-copy{padding-top:18px}
+  .brand{margin-bottom:8px}
+  .watch-description{margin-bottom:16px}
+  .ballot-expander{margin:0 -22px}
+  .ballot{margin-top:18px;padding:20px 22px}
+  .chip span{padding:10px 11px}
+  .experience-option span{height:46px}
+  .results-heading{align-items:flex-start;overflow:visible}
+  .next-watch{font-size:12px}
+}
+@media(max-width:350px){h1{font-size:49px}.ballot-expander{margin-left:-18px;margin-right:-18px}}
