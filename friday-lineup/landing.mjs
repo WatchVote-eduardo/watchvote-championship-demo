@@ -31,4 +31,6 @@ document.querySelectorAll('[data-preview-form]').forEach(form => {
     event.preventDefault();
     form.querySelector('.preview-form-status').textContent = 'Preview only — no subscription was sent.';
   });
+  // The static form is inert until its local-only submit handler exists.
+  form.querySelectorAll('[type="submit"]').forEach(button => button.disabled = false);
 });
