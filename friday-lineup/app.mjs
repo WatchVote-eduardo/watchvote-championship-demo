@@ -14,6 +14,7 @@ let editing = false;
 let drafts = {};
 let busy = false;
 let connected = false;
+const openSpecs = new Set();
 const complete = () => watches.filter(w => state.votes[w.id]).length;
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -29,8 +30,15 @@ function toast(message) {
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => el.classList.remove('visible'),4500);
 }
-function specs(w) {
-  return `<details class="specs"><summary>View technical specs <span aria-hidden="true">+</span></summary><dl>${Object.entries(w.specs).map(([key,value])=>`<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl></details>`;
+function specs(w, context='ballot') {
+  const key = `${context}-${w.id}`;
+  return `<details class="specs" data-specs="${key}" ${openSpecs.has(key)?'open':''}><summary>View technical specs <span aria-hidden="true">+</span></summary><dl>${Object.entries(w.specs).map(([key,value])=>`<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl></details>`;
+}
+function clearResolvedError(draft) {
+  const error = app.querySelector('#form-error');
+  if (!error) return;
+  if ((error.textContent === 'Select at least one reason.' && draft.reasons.length) ||
+      (error.textContent === 'Tell us your experience with this timepiece.' && draft.experience)) error.textContent = '';
 }
 function resultBars(w, compact=false) {
   const counts = state.counts[w.id] || w.base;
@@ -67,14 +75,19 @@ function watchCard() {
   if(next<0) next=watches.findIndex(item=>!state.votes[item.id]);
   return `<article class="watch-card" aria-label="${esc(w.brand+' '+w.name)}"><div class="watch-visual"><div class="image-eyebrow"><span>${w.category}</span><span>${String(active+1).padStart(2,'0')} / 04</span></div><div class="watch-image-wrap"><img class="watch-image" src="assets/${w.image}" alt="${esc(w.brand+' '+w.name+' '+w.subtitle)}" width="1200" height="1200"></div><p class="watch-note">${w.note}</p><div class="image-bottom"><span>THE FRIDAY EDIT</span><span>WATCHVOTE</span></div></div>
     <div class="watch-content"><div class="watch-status"><span class="live-dot"></span> ${vote&&!editing?'YOUR VOICE IS IN':'VOTING OPEN'}<span class="watch-order">${active+1} / 4</span></div><p class="brand">${w.brand}</p><h2 class="watch-name" tabindex="-1">${w.name}${w.subtitle?`<span>${w.subtitle}</span>`:''}</h2>${specs(w)}
-    <div class="ballot-area">${vote&&!editing?`<div class="vote-receipt"><span class="receipt-check">✓</span><div><strong>You voted ${vote.choice.toUpperCase()}</strong><span>One more collector’s voice. Yours.</span></div><button class="text-link" data-edit>Edit vote</button></div>${resultBars(w)}<button class="primary continue" ${next>=0?`data-next="${next}"`:'data-summary'}>${next>=0?`Continue to Watch ${next+1} of 4`:'Your Friday Summary'} <span aria-hidden="true">→</span></button><p class="next-hint">${next>=0?`Up next: ${watches[next].brand}`:'All four opinions. One personal lineup.'}</p>`:ballot(w)}</div>
+    <div class="ballot-area">${vote&&!editing?`<div class="vote-receipt"><span class="receipt-check">✓</span><div><strong>You voted ${vote.choice.toUpperCase()}</strong><span>${complete()===4?'All four votes are in. Your lineup is complete.':'One more collector’s voice. Yours.'}</span></div><button class="text-link" data-edit>Edit vote</button></div>${resultBars(w)}<button class="primary continue" ${next>=0?`data-next="${next}"`:'data-summary'}>${next>=0?`Continue to Watch ${next+1} of 4`:'View your Friday Summary'} <span aria-hidden="true">→</span></button><p class="next-hint">${next>=0?`Up next: ${watches[next].brand}`:'All four opinions. One personal lineup.'}</p>`:ballot(w)}</div>
     </div></article><div class="below-card"><span>Four perspectives on what makes a watch worth collecting.</span><span>${active>0?'<button class="text-link" data-back>← Previous watch</button>':'Take your time. There’s no wrong answer.'}</span></div>`;
 }
 function summaryView() {
   const yesCount = watches.filter(w=>state.votes[w.id]?.choice==='yes').length;
-  return `<section class="summary-view"><div class="summary-intro"><span class="completion-seal" aria-hidden="true">✓</span><p class="eyebrow">FOUR WATCHES. FOUR OPINIONS. ALL YOURS.</p><h2 tabindex="-1">Your Friday Summary</h2><p>You made room for <strong>${yesCount} of 4</strong>. Here’s how your taste meets the community.</p></div><div class="summary-grid">${watches.map((w,i)=>`<article class="summary-card"><div class="summary-image"><span class="summary-number">0${i+1}</span><img src="assets/${w.image}" width="1200" height="1200" alt="${esc(w.brand+' '+w.name)}"></div><div class="summary-body"><p class="summary-brand">${w.brand}</p><h3>${w.name}${w.subtitle?` ${w.subtitle}`:''}</h3><span class="vote-badge ${state.votes[w.id]?.choice}">You voted ${state.votes[w.id]?.choice.toUpperCase()}</span>${resultBars(w,true)}<button class="revisit" data-jump="${i}">Revisit this watch <span aria-hidden="true">↗</span></button>${specs(w)}</div></article>`).join('')}</div><div class="summary-signoff"><span class="eyebrow">A GOOD FRIDAY, WELL SPENT.</span><h3>Different watches. A stronger collector’s voice.</h3><p>Thanks for being part of the conversation.</p><button class="text-link" data-jump="0">Explore the lineup again →</button></div></section>`;
+  return `<section class="summary-view"><div class="summary-intro"><span class="completion-seal" aria-hidden="true">✓</span><p class="eyebrow">FOUR WATCHES. FOUR OPINIONS. ALL YOURS.</p><h2 tabindex="-1">Your Friday Summary</h2><p class="completion-message" role="status">All four votes are in. Your Friday lineup is complete.</p><p>You made room for <strong>${yesCount} of 4</strong>. Here’s how your taste meets the community.</p></div><div class="summary-grid">${watches.map((w,i)=>`<article class="summary-card"><div class="summary-image"><span class="summary-number">0${i+1}</span><img src="assets/${w.image}" width="1200" height="1200" alt="${esc(w.brand+' '+w.name)}"></div><div class="summary-body"><p class="summary-brand">${w.brand}</p><h3>${w.name}${w.subtitle?` ${w.subtitle}`:''}</h3><span class="vote-badge ${state.votes[w.id]?.choice}">You voted ${state.votes[w.id]?.choice.toUpperCase()}</span>${resultBars(w,true)}<button class="revisit" data-jump="${i}">Revisit this watch <span aria-hidden="true">↗</span></button>${specs(w,'summary')}</div></article>`).join('')}</div><div class="summary-signoff"><span class="eyebrow">A GOOD FRIDAY, WELL SPENT.</span><h3>Different watches. A stronger collector’s voice.</h3><p>Thanks for being part of the conversation.</p><button class="text-link" data-jump="0">Explore the lineup again →</button></div></section>`;
 }
 function render() {
+  // Capture native disclosure state before replacing ballot markup.
+  for (const details of app.querySelectorAll('[data-specs]')) {
+    if (details.open) openSpecs.add(details.dataset.specs);
+    else openSpecs.delete(details.dataset.specs);
+  }
   app.innerHTML = progress() + (summary?summaryView():watchCard());
 }
 function navigate(index, toSummary=false) {
@@ -111,9 +124,16 @@ app.addEventListener('click',event=>{
     draft.reasons=draft.reasons.includes(reason)?draft.reasons.filter(r=>r!==reason):[...draft.reasons,reason];
     button.classList.toggle('selected',draft.reasons.includes(reason));
     button.setAttribute('aria-pressed',String(draft.reasons.includes(reason)));
+    clearResolvedError(draft);
   }
 });
-app.addEventListener('change',event=>{if(event.target.name==='experience') drafts[watches[active].id].experience=experiences[Number(event.target.value)];});
+app.addEventListener('change',event=>{
+  if(event.target.name==='experience') {
+    const draft=drafts[watches[active].id];
+    draft.experience=experiences[Number(event.target.value)];
+    clearResolvedError(draft);
+  }
+});
 app.addEventListener('submit',async event=>{
   event.preventDefault();
   if(busy) return;
@@ -123,9 +143,10 @@ app.addEventListener('submit',async event=>{
   busy=true;render();
   try {
     state=await api('POST',{id:w.id,...draft}); connected=true;editing=false;
-    if(complete()===4) {busy=false;navigate(active,true);toast('All four votes are in. Your Friday lineup is complete.');}
-    else {render();app.querySelector('.continue')?.focus({preventScroll:true});toast('Your vote is in. See how the community voted.');}
-  } catch(error) {render();document.querySelector('#form-error').textContent=error.message;app.querySelector('.submit')?.focus({preventScroll:true});}
+    render();
+    app.querySelector('.continue')?.focus({preventScroll:true});
+    app.querySelector('.ballot-area')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+  } catch(error) {busy=false;render();document.querySelector('#form-error').textContent=error.message;app.querySelector('.submit')?.focus({preventScroll:true});}
   finally {busy=false; const submit=app.querySelector('.submit');if(submit){submit.disabled=false;submit.innerHTML='Submit vote <span aria-hidden="true">→</span>';}}
 });
 document.querySelector('#reset').addEventListener('click',async()=>{

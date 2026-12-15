@@ -17,7 +17,7 @@ The community tally starts from the findings' sample counts and adds real **demo
 
 SQLite state lives outside the checkout at `~/.local/share/watchvote-friday-lineup/votes.sqlite3`; override with `WATCHVOTE_DEMO_DB` or `--db`. This is an anonymous prototype, not an authenticated production election or abuse-resistant voting service. If browser storage is unavailable, votes last for the current page session only.
 
-The four progress buttons support jumping at any time. Each submitted ballot reveals separate Yes/No bars, counts, integer percentages and the next unvoted watch. The fourth completed ballot goes directly to the summary. Summary cards offer revisiting/editing and technical specs. At desktop widths all four are side by side; mobile stacks for legibility. Native details and real form controls support keyboard interaction and reduced-motion settings.
+The four progress buttons support jumping at any time and stay visible while scrolling on mobile. Each submitted ballot reveals separate Yes/No bars, counts, integer percentages and the next unvoted watch. The fourth completed ballot shows its Current Results first, then a “View your Friday Summary” button; completion messaging is inline, never a floating toast. Summary cards offer revisiting/editing and technical specs. Opening specs survives ballot choices. Validation errors clear as their fields are corrected. At desktop widths all four are side by side; mobile stacks for legibility and offers 44px touch targets for reasons, experience and Edit. Native details and real form controls support keyboard interaction and reduced-motion settings.
 
 ## Image sources
 
