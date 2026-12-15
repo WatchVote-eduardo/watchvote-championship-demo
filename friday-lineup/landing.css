@@ -1,0 +1,90 @@
+/* The page outside the Friday ballot retains the public WatchVote layout. */
+html{scroll-behavior:smooth}
+body{overflow-x:clip}
+.reference-skip{position:fixed;left:16px;top:-80px;z-index:1000;background:#fff;color:#0E152A;padding:12px 18px}
+.reference-skip:focus{top:12px}
+.elementor-location-header .elementor-nav-menu--main .menu-item-has-children{position:relative}
+.elementor-location-header .elementor-nav-menu--main .menu-item-has-children>.sub-menu{display:none;position:absolute;top:100%;left:0;min-width:210px;background:#fff;box-shadow:0 6px 18px #0E152A14;z-index:50}
+.elementor-location-header .elementor-nav-menu--main .menu-item-has-children:hover>.sub-menu,
+.elementor-location-header .elementor-nav-menu--main .menu-item-has-children:focus-within>.sub-menu{display:block}
+.reference-press-carousel .swiper-wrapper{display:flex;align-items:center;gap:36px;justify-content:space-around;transform:none!important}
+.reference-press-carousel .swiper-slide{width:auto;flex:1;min-width:0}
+.reference-press-carousel .swiper-slide img{width:auto;max-width:100%;height:60px;object-fit:contain}
+.reference-press-carousel .elementor-swiper-button{display:none}
+.preview-form-status{font:13px/1.5 Jost,sans-serif;margin:8px 0 0}
+.preview-form-status:empty{display:none}
+#friday-shell{width:100%;max-width:1200px;margin:0 auto;padding:0 20px 22px;position:relative;background:transparent}
+#friday-shell .intro{text-align:left;padding:27px 0 16px}
+#friday-shell .intro .eyebrow,#friday-shell .intro-copy{display:none}
+#friday-shell h1{font-size:32px;line-height:1.15;margin:0;color:#855521;letter-spacing:.4px}
+#friday-shell #app{padding:0;max-width:none}
+#friday-shell .progress{background:#ffffff70;border-color:#85552138}
+#friday-shell .step{padding:11px 16px;min-height:60px}
+#friday-shell .step.active{background:#ffffffb0}
+#friday-shell .progress-meta{margin:12px 0 20px}
+#friday-shell .watch-card{grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:50px;align-items:start;background:transparent;border:0;border-radius:0;overflow:visible}
+#friday-shell .watch-visual{grid-column:2;grid-row:1;padding:25px 0 0;background:transparent;position:sticky;top:30px;align-self:start}
+#friday-shell .image-eyebrow,#friday-shell .image-bottom,#friday-shell .watch-note,#friday-shell .watch-status,#friday-shell .below-card{display:none}
+#friday-shell .watch-image-wrap{height:420px;min-height:0;display:flex;justify-content:center}
+#friday-shell .watch-image{height:420px;max-height:420px;max-width:425px;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 12px 8px #8555211a)}
+#friday-shell .watch-content{grid-column:1;grid-row:1;display:flex;flex-direction:column;padding:0}
+#friday-shell .watch-name{order:0;max-width:650px;font-size:52px;line-height:1.02;letter-spacing:-1px;font-weight:700}
+#friday-shell .brand{order:1;font-size:30px;margin:12px 0 4px}
+#friday-shell .watch-content>.specs{order:2;margin-top:0}
+#friday-shell .ballot-area{order:3;margin-top:4px;padding-top:15px;border-top:0}
+#friday-shell .question{font:400 19px/1.4 Jost,sans-serif;letter-spacing:0;text-transform:uppercase;margin:0 0 20px}
+#friday-shell .desktop-break{display:none}
+#friday-shell .vote-button{min-height:59px;border-radius:7px;font-weight:500}
+#friday-shell .vote-symbol{width:30px;height:30px;border:0;border-radius:0;display:block;object-fit:contain}
+#friday-shell .vote-button.unselected .vote-symbol{filter:brightness(0)}
+#friday-shell .ballot-note{margin-top:12px}
+#friday-shell .follow-up{padding-top:22px}
+#friday-shell .reference-proof{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:32px 0 0;padding:0;max-width:100%}
+#friday-shell .demo-controls{display:flex;align-items:center;justify-content:flex-end;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:11px;color:#4F4F4F}
+#friday-shell .demo-controls>span{margin-right:auto}
+#friday-shell .demo-controls a{color:inherit;text-decoration:none}
+#friday-shell .demo-controls button{font-size:11px;min-height:44px}
+#friday-shell .summary-view{padding-top:0}
+#friday-shell .summary-intro{padding-top:4px}
+#friday-shell .summary-card{background:#fff}
+@media(max-width:1024px){
+  .elementor-menu-toggle{cursor:pointer}
+  .elementor-widget-nav-menu>.elementor-nav-menu--dropdown{display:none;position:absolute;top:100%;left:0;width:min(90vw,390px);background:#fff;box-shadow:0 10px 20px #0E152A18;z-index:100;max-height:75vh;overflow:auto}
+  .elementor-location-header .elementor-widget-nav-menu.reference-menu-open>.elementor-nav-menu--dropdown{display:block;transform:none;max-height:75vh;height:auto;overflow:auto;visibility:visible}
+  .elementor-widget-nav-menu.reference-menu-open .elementor-menu-toggle__icon--open{display:none}
+  .elementor-widget-nav-menu.reference-menu-open .elementor-menu-toggle__icon--close{display:block}
+  .elementor-nav-menu--dropdown .sub-menu{display:block;margin-left:16px}
+}
+@media(max-width:767px){
+  #friday-shell{padding:0 24px 18px}
+  #friday-shell .intro{padding:17px 0 10px;text-align:center}
+  #friday-shell h1{font-size:25px;letter-spacing:0}
+  #friday-shell .progress{top:0;background:#F8F3EF;box-shadow:0 4px 8px #8555210d}
+  #friday-shell .step{padding:7px 3px;min-height:56px;gap:4px}
+  #friday-shell .progress-meta{margin:10px 0 9px;min-height:14px}
+  #friday-shell .watch-card{display:flex;flex-direction:column;gap:0;scroll-margin-top:75px}
+  #friday-shell .watch-visual{position:static;width:100%;padding:0;order:0}
+  #friday-shell .watch-image-wrap{height:170px}
+  #friday-shell .watch-image{height:170px;max-height:170px;max-width:230px}
+  #friday-shell .watch-content{order:1;width:100%;padding:12px 0 0;text-align:center}
+  #friday-shell .watch-name{align-self:center;font-size:34px;max-width:350px;letter-spacing:-.7px;line-height:1}
+  #friday-shell .brand{font-size:25px;margin:9px 0 3px}
+  #friday-shell .watch-content>.specs{text-align:left}
+  #friday-shell .specs summary{min-height:44px}
+  #friday-shell .ballot-area{padding-top:10px;margin-top:0;text-align:left}
+  #friday-shell .question{font-size:16px;line-height:1.35;text-align:center;margin:0 auto 13px;max-width:330px}
+  #friday-shell .vote-button{min-height:53px;font-size:15px;gap:8px}
+  #friday-shell .vote-button.selected{font-size:11px}
+  #friday-shell .vote-symbol{width:25px;height:25px;font-size:18px}
+  #friday-shell .ballot-note{text-align:center;font-size:10px;margin:12px 0 0}
+  #friday-shell .reference-proof{justify-content:center;gap:12px;margin-top:24px;text-align:left}
+  #friday-shell .reference-proof .wow-remaining{flex-wrap:wrap;justify-content:center;white-space:normal}
+  #friday-shell .demo-controls{justify-content:center;gap:14px;margin-top:16px;font-size:10px}
+  #friday-shell .demo-controls>span{width:100%;text-align:center;margin:0}
+  #friday-shell .summary-intro{padding-top:12px}
+  #friday-shell .summary-intro h2{font-size:38px}
+  .reference-press-carousel .swiper-wrapper{gap:18px;flex-wrap:wrap}
+  .reference-press-carousel .swiper-slide{flex:0 0 calc(25% - 18px)}
+  .reference-press-carousel .swiper-slide img{height:35px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

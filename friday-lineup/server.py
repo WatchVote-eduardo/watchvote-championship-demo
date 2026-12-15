@@ -98,7 +98,7 @@ class Handler(SimpleHTTPRequestHandler):
             return self.api()
         # Serve only public assets, never source code or database files.
         path = self.path.split('?', 1)[0]
-        if path not in ('/', '/index.html', '/styles.css', '/app.mjs', '/data.mjs', '/manifest.webmanifest') and not re.fullmatch(r'/assets/[\w.-]+\.(webp|png|svg)', path):
+        if path not in ('/', '/index.html', '/styles.css', '/reference.css', '/landing.css', '/app.mjs', '/landing.mjs', '/data.mjs', '/manifest.webmanifest') and not re.fullmatch(r'/assets/(?:reference/)?[\w.-]+\.(webp|png|svg|jpg|jpeg)', path):
             return self.send_error(404)
         return super().do_GET()
 
@@ -110,7 +110,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_HEAD(self):
         path = self.path.split('?', 1)[0]
-        if path not in ('/', '/index.html', '/styles.css', '/app.mjs', '/data.mjs', '/manifest.webmanifest') and not re.fullmatch(r'/assets/[\w.-]+\.(webp|png|svg)', path):
+        if path not in ('/', '/index.html', '/styles.css', '/reference.css', '/landing.css', '/app.mjs', '/landing.mjs', '/data.mjs', '/manifest.webmanifest') and not re.fullmatch(r'/assets/(?:reference/)?[\w.-]+\.(webp|png|svg|jpg|jpeg)', path):
             return self.send_error(404)
         return super().do_HEAD()
 
