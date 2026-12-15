@@ -53,6 +53,8 @@ function card(watch, index) {
   }));
   article.querySelector('form').addEventListener('submit', event => {
     event.preventDefault();
+    // A second tab may have submitted or reset votes since this form opened.
+    try { syncVotes(loadVotes(localStorage.getItem(STORAGE_KEY))); } catch { /* Use in-memory votes when storage is unavailable. */ }
     if (votes[watch.id]) return;
     const form = event.currentTarget;
     const selectedReasons = [...form.querySelectorAll('input[type="checkbox"]:checked')].map(input => input.value);
@@ -90,6 +92,19 @@ function updateProgress() {
 }
 function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(votes)); } catch { /* Retain this visit's votes in memory. */ } }
 function render() { gallery.replaceChildren(...watches.map(card)); updateProgress(); }
+function syncVotes(next) {
+  const previous = votes;
+  votes = next;
+  watches.forEach((watch, index) => {
+    if (JSON.stringify(previous[watch.id]) === JSON.stringify(next[watch.id])) return;
+    drafts.delete(watch.id);
+    gallery.querySelector(`[data-watch="${watch.id}"]`).replaceWith(card(watch, index));
+  });
+  updateProgress();
+}
+window.addEventListener('storage', event => {
+  if (event.key === STORAGE_KEY || event.key === null) syncVotes(loadVotes(event.newValue));
+});
 document.querySelector('#reset').addEventListener('click', () => {
   votes = {};
   drafts.clear();
