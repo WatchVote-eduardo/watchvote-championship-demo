@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F3EF">
+  <meta name="description" content="Four remarkable watches. Four independent votes. A new Friday ritual for the WatchVote collector community.">
+  <title>The Friday Quartet — WatchVote</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@400;450;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#watches">Skip to the watches</a>
+  <header class="masthead wrap">
+    <a href="./" class="wordmark" aria-label="WatchVote home">WATCH<span>VOTE</span><i aria-hidden="true">✳</i></a>
+    <span class="masthead-note">Independent minds. Exceptional timepieces.</span>
+    <a class="how-link" href="#how-it-works">The Friday ritual <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="short-rule"></span> THE FRIDAY QUARTET</p>
+        <h1 id="page-title">A matter of <em>taste.</em></h1>
+      </div>
+      <div class="intro-copy">
+        <p>Four remarkable watches. Your collector’s eye.</p>
+        <p>Would you add each one to your collection?<br>Cast four independent votes. Discover where you stand.</p>
+      </div>
+    </section>
+    <section id="watches" aria-labelledby="gallery-title">
+      <div class="gallery-heading">
+        <h2 id="gallery-title">FRIDAY’S FOUR WATCHES <span class="heading-dot">·</span> <span class="publish">Published every Friday</span></h2>
+        <div class="progress" role="status" aria-live="polite"><span class="progress-dots" aria-hidden="true"></span><span id="progress-copy">0 of 4 voted</span></div>
+      </div>
+      <div id="gallery" class="gallery"></div>
+      <div class="gallery-foot"><span><span class="open-dot"></span> Voting open <span class="foot-divider">/</span> No account needed for this demo</span><button class="text-button" id="reset">Reset demo votes <span aria-hidden="true">↺</span></button></div>
+    </section>
+    <section id="how-it-works" class="ritual" aria-labelledby="ritual-title">
+      <div><p class="eyebrow">YOUR WEEKLY COLLECTOR’S RITUAL</p><h2 id="ritual-title">Not a competition.<br><em>A conversation.</em></h2></div>
+      <div class="ritual-steps"><p><span>01</span> <strong>Trust your eye.</strong> Vote yes or no on each watch.</p><p><span>02</span> <strong>Tell us why.</strong> Share what shapes your opinion.</p><p><span>03</span> <strong>See the perspective.</strong> Explore the current results.</p></div>
+    </section>
+  </main>
+  <footer class="footer wrap"><div><span class="footer-brand">WATCHVOTE</span><p>Elevating horology by strengthening the collector’s voice.</p></div><div class="demo-note">Interactive concept · Votes stay on this device.<br>Starting results are a sample from 15 December 2026.<br><a href="https://app.devin.ai/sessions/fa14ee6b416c44aa89150279b9dad280" target="_blank" rel="noopener noreferrer">Request a change ↗</a></div></footer>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+</body>
+</html>
