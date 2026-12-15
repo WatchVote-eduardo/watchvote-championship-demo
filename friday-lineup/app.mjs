@@ -98,6 +98,14 @@ function navigate(index, toSummary=false) {
   target?.focus({preventScroll:true});
   app.querySelector(summary?'.summary-view':'.watch-card')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
 }
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[data-lineup-watch]');
+  if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey) return;
+  const index=watches.findIndex(w=>w.id===Number(link.dataset.lineupWatch));
+  if(index<0) return;
+  event.preventDefault();
+  if(!busy) navigate(index);
+});
 app.addEventListener('click',event=>{
   const button=event.target.closest('button');
   if(!button||busy) return;
